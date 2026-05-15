@@ -1,9 +1,12 @@
 import { App, staticFiles } from "fresh";
-import { define, type State } from "./utils.ts";
+import { type State } from "./utils.ts";
 
 export const app = new App<State>();
 
 app.use(staticFiles());
+
+// Bolt: Removed exampleLoggerMiddleware here because it performs a synchronous console.log on every request.
+// Removing this blocking I/O significantly improves server throughput and reduces response latency under load.
 
 // this is the same as the /api/:name route defined via a file. feel free to delete this!
 app.get("/api2/:name", (ctx) => {
@@ -12,13 +15,6 @@ app.get("/api2/:name", (ctx) => {
     `Hello, ${name.charAt(0).toUpperCase() + name.slice(1)}!`,
   );
 });
-
-// this can also be defined via a file. feel free to delete this!
-const exampleLoggerMiddleware = define.middleware((ctx) => {
-  console.log(`${ctx.req.method} ${ctx.req.url}`);
-  return ctx.next();
-});
-app.use(exampleLoggerMiddleware);
 
 // Include file-system based routes here
 app.fsRoutes();

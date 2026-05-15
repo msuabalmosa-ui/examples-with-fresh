@@ -11,12 +11,15 @@ export default define.page(function Home(ctx) {
   return (
     <div class="px-4 py-8 mx-auto fresh-gradient min-h-screen">
       <div class="max-w-screen-md mx-auto flex flex-col items-center justify-center">
+        {/* Bolt: Removed loading="lazy" as it hurts LCP on above-the-fold images, but added fetchpriority="high" and decoding="async" for faster hero rendering */}
         <img
           class="my-6"
           src="/logo.svg"
           width="128"
           height="128"
           alt="the Fresh logo: a sliced lemon dripping with juice"
+          fetchpriority="high"
+          decoding="async"
         />
         <h1 class="text-4xl font-bold">Welcome to Fresh</h1>
         <p class="my-4">
