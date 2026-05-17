@@ -16,6 +16,9 @@ export default define.page(function Home(ctx) {
           src="/logo.svg"
           width="128"
           height="128"
+          /* Performance: Prioritize loading the LCP image and offload decoding from main thread */
+          fetchPriority="high"
+          decoding="async"
           alt="the Fresh logo: a sliced lemon dripping with juice"
         />
         <h1 class="text-4xl font-bold">Welcome to Fresh</h1>
