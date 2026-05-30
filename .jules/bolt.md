@@ -1,0 +1,3 @@
+## 2024-05-30 - Temporary File Management During Verification
+**Learning:** Running local servers (like `deno task dev`) and creating verification scripts (like Playwright tests) can leave behind temporary files (`server.log`, `.py` scripts) that accidentally get included in the final commit if not carefully removed.
+**Action:** Always ensure temporary files created for testing, verification, and server output are explicitly removed (`rm`) and not staged or included in the final Git commit or patch. Also verify `git status` for unintended modifications to files like `README.md` or `deno.lock` after running `deno task check`.
