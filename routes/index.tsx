@@ -17,6 +17,11 @@ export default define.page(function Home(ctx) {
           width="128"
           height="128"
           alt="the Fresh logo: a sliced lemon dripping with juice"
+          // ⚡ Bolt Performance Optimization:
+          // Setting fetchPriority="high" on the logo since it is the Largest Contentful Paint (LCP)
+          // element. This hints to the browser to prioritize loading this image, improving perceived
+          // page load performance.
+          fetchPriority="high"
         />
         <h1 class="text-4xl font-bold">Welcome to Fresh</h1>
         <p class="my-4">
