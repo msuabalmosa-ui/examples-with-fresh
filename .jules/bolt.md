@@ -1,0 +1,3 @@
+## 2024-06-25 - Running formatting/type-checking on Deno modifies lockfile
+**Learning:** Running `deno task check` or `deno fmt` in this environment updates `deno.lock` and `README.md` unintentionally. The reviewer expects only intended changes to be staged and committed.
+**Action:** Always verify `git status` and `git diff` after running testing commands. Unstage and revert unintended modifications to files like `deno.lock` or `README.md` using `git restore --staged <file>` and `git checkout -- <file>` before creating a PR.
