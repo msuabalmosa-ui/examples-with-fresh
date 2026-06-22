@@ -11,11 +11,13 @@ export default define.page(function Home(ctx) {
   return (
     <div class="px-4 py-8 mx-auto fresh-gradient min-h-screen">
       <div class="max-w-screen-md mx-auto flex flex-col items-center justify-center">
+        {/* Bolt: Adding fetchPriority="high" to prioritize loading of the Largest Contentful Paint (LCP) element, which improves perceived load time. */}
         <img
           class="my-6"
           src="/logo.svg"
           width="128"
           height="128"
+          fetchPriority="high"
           alt="the Fresh logo: a sliced lemon dripping with juice"
         />
         <h1 class="text-4xl font-bold">Welcome to Fresh</h1>
